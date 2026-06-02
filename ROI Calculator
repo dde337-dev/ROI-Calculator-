@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///Users/dibyendude/Downloads/himadri-roi-calculator.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>RAPID AI — ROI Calculator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@400;500&display=swap');
+:root{
+  --navy:#0D1B2A;--teal:#1B6CA8;--amber:#C4943A;--amberlt:#E8B86D;
+  --green:#27AE60;--red:#C0392B;
+  --white:#fff;--offwh:#F4F6F8;
+  --text:#1A2332;--textm:#4A5568;--textlt:#718096;--div:#D1D9E0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--offwh);color:var(--text);font-size:14px;line-height:1.6;}
+.wrap{max-width:680px;margin:0 auto;padding:0 0 60px;}
+.hdr{background:var(--navy);padding:22px 20px 18px;position:relative;overflow:hidden;}
+.hdr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--amber);}
+.h-tag{font-size:10px;font-weight:600;letter-spacing:0.18em;color:var(--amberlt);text-transform:uppercase;margin-bottom:5px;padding-left:14px;}
+.h-title{font-family:'Playfair Display',serif;font-size:26px;color:var(--white);font-weight:700;padding-left:14px;line-height:1.2;margin-bottom:3px;}
+.h-sub{font-size:12px;color:rgba(255,255,255,0.4);padding-left:14px;}
+.client-bar{background:var(--navy);border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 20px;display:flex;align-items:center;gap:10px;}
+.client-bar label{font-size:10px;font-weight:700;letter-spacing:0.12em;color:var(--amberlt);text-transform:uppercase;white-space:nowrap;}
+.client-bar input{flex:1;background:transparent;border:none;border-bottom:1px solid rgba(196,148,58,0.4);padding:4px 6px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--white);outline:none;}
+.client-bar input::placeholder{color:rgba(255,255,255,0.25);}
+.intro{background:var(--white);border-left:4px solid var(--amber);padding:14px 18px;margin:14px 12px;font-size:13px;color:var(--textm);line-height:1.7;}
+.intro strong{color:var(--text);}
+.sec{margin:0 12px 12px;}
+.sec-hdr{background:var(--navy);color:var(--white);padding:9px 16px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;display:flex;align-items:center;gap:9px;}
+.sd{background:var(--amber);color:var(--navy);width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.sec-body{background:var(--white);border:1px solid var(--div);border-top:none;padding:16px;}
+.ir{margin-bottom:15px;}
+.ir:last-child{margin-bottom:0;}
+.ir-label{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.ir-help{font-size:11px;color:var(--textlt);margin-bottom:6px;line-height:1.5;}
+.ir-flex{display:flex;align-items:stretch;}
+.ir-flex input{flex:1;padding:10px 12px;font-family:'DM Mono',monospace;font-size:16px;border:1.5px solid var(--div);border-right:none;outline:none;color:var(--text);background:var(--offwh);transition:border 0.15s;-webkit-appearance:none;border-radius:0;}
+.ir-flex input:focus{border-color:var(--amber);background:var(--white);}
+.ir-unit{padding:0 12px;background:var(--navy);color:var(--amberlt);font-size:11px;font-weight:600;display:flex;align-items:center;white-space:nowrap;}
+.ir-note{font-size:10.5px;color:var(--textlt);margin-top:4px;font-style:italic;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:480px){.g2{grid-template-columns:1fr;}}
+.results{margin:0 12px 0;}
+.res-hdr{background:var(--navy);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;}
+.res-hdr span:first-child{font-size:14px;font-weight:700;color:var(--white);}
+.res-hdr span:last-child{font-size:10px;color:rgba(255,255,255,0.35);}
+.sgrid{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--div);border-top:none;}
+.sc{border-right:1px solid var(--div);}
+.sc:last-child{border-right:none;}
+.sc-hdr{padding:10px 8px;text-align:center;}
+.sc-name{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--white);margin-bottom:1px;}
+.sc-tag{font-size:9px;color:rgba(255,255,255,0.5);}
+.met{padding:8px 10px;border-top:1px solid var(--div);}
+.met-l{font-size:9.5px;color:var(--textlt);margin-bottom:2px;}
+.met-v{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:1.1;}
+.met-s{font-size:9px;color:var(--textlt);}
+.met-hl{background:var(--navy);padding:10px;}
+.met-hl .met-l{color:var(--amberlt);font-size:9px;}
+.met-hl .met-v{color:var(--white);font-size:17px;font-weight:700;}
+.met-hl .met-s{color:rgba(255,255,255,0.35);}
+.ratio-c{padding:12px 8px;text-align:center;border-top:1px solid var(--div);}
+.ratio-v{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;line-height:1;}
+.ratio-l{font-size:9.5px;color:var(--textm);margin-top:3px;font-weight:600;}
+.ratio-v2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-top:6px;}
+.breakdown{background:var(--white);border:1px solid var(--div);border-top:none;padding:14px 16px;margin:0 12px 12px;}
+.bd-hdr{font-size:10px;font-weight:700;letter-spacing:0.12em;color:var(--textlt);text-transform:uppercase;margin-bottom:10px;}
+.bd-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--div);font-size:12.5px;gap:10px;}
+.bd-row:last-child{border-bottom:none;font-weight:700;padding-top:9px;}
+.bd-l{color:var(--textm);flex:1;}
+.bd-n{font-size:10px;color:var(--textlt);margin-top:2px;}
+.bd-v{font-family:'DM Mono',monospace;font-size:12.5px;flex-shrink:0;}
+.yr2{background:var(--white);border:1px solid var(--div);border-top:none;border-left:4px solid var(--green);padding:12px 16px;margin:0 12px 12px;font-size:12.5px;color:var(--textm);line-height:1.7;}
+.yr2 strong{color:var(--green);}
+.method{background:var(--white);border:1px solid var(--div);border-top:3px solid var(--amber);padding:16px;margin:12px 12px 12px;}
+.mhdr{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;}
+.mitem{display:flex;gap:10px;margin-bottom:10px;font-size:12px;color:var(--textm);line-height:1.6;}
+.mitem:last-child{margin-bottom:0;}
+.mn{width:20px;height:20px;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:1px;}
+.formula{background:var(--offwh);border:1px solid var(--div);padding:7px 10px;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--textm);margin-top:5px;line-height:1.8;}
+.ni{margin-top:12px;padding:10px 12px;background:var(--offwh);border-left:3px solid var(--amber);font-size:12px;color:var(--textm);line-height:1.7;}
+.share{background:var(--navy);padding:16px;margin:0 12px 12px;}
+.shdr{font-size:10px;font-weight:700;letter-spacing:0.14em;color:var(--amberlt);text-transform:uppercase;margin-bottom:12px;}
+.sgrid2{display:flex;flex-direction:column;gap:8px;}
+.btn{width:100%;padding:13px;border:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:0.03em;transition:all 0.15s;text-align:center;display:block;text-decoration:none;}
+.btn-wa{background:#25D366;color:#fff;}
+.btn-wa:hover{background:#128C7E;}
+.btn-print{background:var(--amber);color:var(--navy);}
+.btn-copy{background:transparent;color:var(--amberlt);border:1px solid rgba(196,148,58,0.35);font-size:12px;padding:10px;}
+.copy-box{background:var(--offwh);border:1px solid var(--div);padding:10px;margin-top:8px;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--textm);white-space:pre-wrap;max-height:160px;overflow-y:auto;display:none;}
+.copy-sel{font-size:11px;color:var(--amberlt);text-align:center;margin-top:6px;display:none;}
+.footer{text-align:center;padding:16px 12px;font-size:11px;color:var(--textlt);}
+@media print{
+  .hdr,.client-bar,.intro,.sec-hdr,.share,.footer,.btn-wa,.btn-print,.btn-copy,.copy-box,.copy-sel{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .intro,.share{display:none!important;}
+  .wrap{max-width:100%;padding:0;}
+  .print-hdr{display:block!important;}
+  body{font-size:11px;}
+}
+.print-hdr{display:none;text-align:center;padding:8px 0 14px;border-bottom:2px solid var(--navy);margin:0 12px 14px;}
+.print-hdr h2{font-size:16px;color:var(--navy);font-weight:700;}
+.print-hdr p{font-size:11px;color:var(--textlt);margin-top:3px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="print-hdr">
+  <h2>RAPID AI — ROI Calculation</h2>
+  <p id="ph">Your Plant · Calculated from plant maintenance history · DDE × RAPID AI · 29 May 2026</p>
+</div>
+
+<div class="hdr">
+  <div class="h-tag">RAPID AI · ROI Calculator</div>
+  <div class="h-title">Calculate Your Own Return</div>
+  <div class="h-sub">Your numbers · Your data · Your decision · Takes 5 minutes</div>
+</div>
+
+<div class="client-bar">
+  <label>Client / Plant</label>
+  <input type="text" id="cn" placeholder="e.g. Himadri Chemicals — CTD Unit" oninput="upd()">
+</div>
+
+<div class="intro">
+  <strong>Why calculate it yourself?</strong> Numbers from your own maintenance records are ten times more credible than a consultant's estimate. Top managers will challenge any external figure. They cannot challenge their own numbers.<br><br>
+  Fill in the fields below from your records. The calculator gives you three scenarios instantly — pessimistic, realistic, optimistic. Share on WhatsApp or print for the meeting.
+</div>
+
+<div class="sec">
+  <div class="sec-hdr"><div class="sd">1</div>Unplanned Shutdowns — Static Equipment</div>
+  <div class="sec-body">
+    <div class="g2">
+      <div class="ir">
+        <div class="ir-label">Events per year</div>
+        <div class="ir-help">Static equipment only (HX, towers, heaters, vessels). Average over last 2–3 years.</div>
+        <div class="ir-flex"><input type="number" id="iS" value="3" min="0" max="20" step="1" oninput="calc()"><span class="ir-unit">events / yr</span></div>
+        <div class="ir-note">Himadri CTD estimate: 3 events/year</div>
+      </div>
+      <div class="ir">
+        <div class="ir-label">Average duration per event</div>
+        <div class="ir-help">Discovery to full restart — including preparation, repair, cleaning, recommissioning.</div>
+        <div class="ir-flex"><input type="number" id="iD" value="4" min="0.5" max="30" step="0.5" oninput="calc()"><span class="ir-unit">days / event</span></div>
+        <div class="ir-note">Typical HX emergency bundle pull: 3–6 days</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-hdr"><div class="sd">2</div>Production &amp; Cost Values</div>
+  <div class="sec-body">
+    <div class="g2">
+      <div class="ir">
+        <div class="ir-label">Production value per day</div>
+        <div class="ir-help">Value of output when unit is running. Use revenue ÷ operating days, or contribution margin.</div>
+        <div class="ir-flex"><input type="number" id="iPV" value="25" min="1" max="500" step="1" oninput="calc()"><span class="ir-unit">₹ Lakhs / day</span></div>
+      </div>
+      <div class="ir">
+        <div class="ir-label">Emergency vs planned cost ratio</div>
+        <div class="ir-help">How much more does emergency mobilisation cost vs a planned shutdown? Expedited parts, overtime, unplanned contractors.</div>
+        <div class="ir-flex"><input type="number" id="iPR" value="3" min="1.5" max="6" step="0.5" oninput="calc()"><span class="ir-unit">× planned cost</span></div>
+        <div class="ir-note">Conservative 2× · Typical 3× · High 4–5×</div>
+      </div>
+    </div>
+    <div class="ir">
+      <div class="ir-label">Planned maintenance cost per event</div>
+      <div class="ir-help">Cost of a scheduled bundle pull, cleaning, or turnaround when planned with preparation time. Include contractor, materials, and downtime cost.</div>
+      <div class="ir-flex"><input type="number" id="iPC" value="8" min="1" max="200" step="0.5" oninput="calc()"><span class="ir-unit">₹ Lakhs / event</span></div>
+      <div class="ir-note">Planned HX bundle pull + chemical clean: typically ₹6–12 Lakhs</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-hdr"><div class="sd">3</div>Campaign Length &amp; Planned Maintenance</div>
+  <div class="sec-body">
+    <div class="g2">
+      <div class="ir">
+        <div class="ir-label">Current campaign length (average)</div>
+        <div class="ir-help">Days between planned cleaning or turnaround events. Use actual history, not the target.</div>
+        <div class="ir-flex"><input type="number" id="iCL" value="180" min="30" max="730" step="5" oninput="calc()"><span class="ir-unit">days</span></div>
+        <div class="ir-note">Himadri HX: ~180 days between bundle pulls</div>
+      </div>
+      <div class="ir">
+        <div class="ir-label">Planned maintenance events per year</div>
+        <div class="ir-help">Total planned cleaning or turnaround events across all critical static assets.</div>
+        <div class="ir-flex"><input type="number" id="iPE" value="4" min="1" max="24" step="1" oninput="calc()"><span class="ir-unit">events / yr</span></div>
+        <div class="ir-note">Across all priority static assets in the unit</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-hdr"><div class="sd">4</div>Programme Investment</div>
+  <div class="sec-body">
+    <div class="g2">
+      <div class="ir">
+        <div class="ir-label">Year 1 total investment</div>
+        <div class="ir-help">Part A one-time (Phases 1–4) + Part B annual retainer (Phase 5). Excluding GST.</div>
+        <div class="ir-flex"><input type="number" id="iINV" value="14.5" min="1" max="100" step="0.5" oninput="calc()"><span class="ir-unit">₹ Lakhs</span></div>
+        <div class="ir-note">₹7L (Part A) + ₹7.5L (Part B) = ₹14.5L</div>
+      </div>
+      <div class="ir">
+        <div class="ir-label">Annual retainer from Year 2</div>
+        <div class="ir-help">Part B only from Year 2 onwards — Part A is one-time.</div>
+        <div class="ir-flex"><input type="number" id="iRET" value="7.5" min="1" max="50" step="0.5" oninput="calc()"><span class="ir-unit">₹ Lakhs / yr</span></div>
+        <div class="ir-note">Infrastructure + diagnostics included</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="results">
+  <div class="res-hdr">
+    <span>Your ROI — From Your Own Data</span>
+    <span>Updates as you type</span>
+  </div>
+  <div class="sgrid">
+
+    <div class="sc">
+      <div class="sc-hdr" style="background:var(--red);">
+        <div class="sc-name">Pessimistic</div>
+        <div class="sc-tag">25% fewer shutdowns · +10% campaign</div>
+      </div>
+      <div class="met"><div class="met-l">Shutdowns avoided/yr</div><div class="met-v" id="p-av" style="color:var(--red);">0.75 events</div></div>
+      <div class="met"><div class="met-l">Production days saved</div><div class="met-v" id="p-pd">3.0 days</div><div class="met-s">fewer emergency days</div></div>
+      <div class="met"><div class="met-l">Planned events deferred/yr</div><div class="met-v" id="p-pe">0.36 events</div><div class="met-s">from longer campaigns</div></div>
+      <div class="met-hl"><div class="met-l">Total annual value</div><div class="met-v" id="p-tot">₹96.3L</div><div class="met-s">₹ Lakhs / year</div></div>
+      <div class="ratio-c">
+        <div class="ratio-v" id="p-r1" style="color:var(--red);">6.6×</div>
+        <div class="ratio-l">Year 1 return ratio</div>
+        <div class="ratio-v2" id="p-r2" style="color:var(--red);">12.8×</div>
+        <div class="ratio-l">Year 2+ ratio</div>
+      </div>
+    </div>
+
+    <div class="sc" style="outline:2px solid var(--teal);">
+      <div class="sc-hdr" style="background:var(--teal);">
+        <div class="sc-name">Realistic</div>
+        <div class="sc-tag">40% fewer shutdowns · +20% campaign</div>
+      </div>
+      <div class="met"><div class="met-l">Shutdowns avoided/yr</div><div class="met-v" id="r-av" style="color:var(--teal);">1.20 events</div></div>
+      <div class="met"><div class="met-l">Production days saved</div><div class="met-v" id="r-pd">4.8 days</div><div class="met-s">fewer emergency days</div></div>
+      <div class="met"><div class="met-l">Planned events deferred/yr</div><div class="met-v" id="r-pe">0.67 events</div><div class="met-s">from longer campaigns</div></div>
+      <div class="met-hl"><div class="met-l">Total annual value</div><div class="met-v" id="r-tot">₹151L</div><div class="met-s">₹ Lakhs / year</div></div>
+      <div class="ratio-c">
+        <div class="ratio-v" id="r-r1" style="color:var(--teal);">10.4×</div>
+        <div class="ratio-l">Year 1 return ratio</div>
+        <div class="ratio-v2" id="r-r2" style="color:var(--teal);">20.1×</div>
+        <div class="ratio-l">Year 2+ ratio</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-hdr" style="background:var(--green);">
+        <div class="sc-name">Optimistic</div>
+        <div class="sc-tag">60% fewer shutdowns · +35% campaign</div>
+      </div>
+      <div class="met"><div class="met-l">Shutdowns avoided/yr</div><div class="met-v" id="o-av" style="color:var(--green);">1.80 events</div></div>
+      <div class="met"><div class="met-l">Production days saved</div><div class="met-v" id="o-pd">7.2 days</div><div class="met-s">fewer emergency days</div></div>
+      <div class="met"><div class="met-l">Planned events deferred/yr</div><div class="met-v" id="o-pe">1.04 events</div><div class="met-s">from longer campaigns</div></div>
+      <div class="met-hl"><div class="met-l">Total annual value</div><div class="met-v" id="o-tot">₹223L</div><div class="met-s">₹ Lakhs / year</div></div>
+      <div class="ratio-c">
+        <div class="ratio-v" id="o-r1" style="color:var(--green);">15.4×</div>
+        <div class="ratio-l">Year 1 return ratio</div>
+        <div class="ratio-v2" id="o-r2" style="color:var(--green);">29.8×</div>
+        <div class="ratio-l">Year 2+ ratio</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="breakdown">
+  <div class="bd-hdr">Value Breakdown — Realistic Scenario · Where each rupee comes from</div>
+  <div class="bd-row"><div><div class="bd-l">1 · Production loss avoided</div><div class="bd-n">Shutdowns avoided × avg duration × daily production value</div></div><div class="bd-v" id="b1" style="color:var(--teal);">₹120L</div></div>
+  <div class="bd-row"><div><div class="bd-l">2 · Emergency cost premium avoided</div><div class="bd-n">Shutdowns avoided × planned cost × (emergency ratio − 1)</div></div><div class="bd-v" id="b2" style="color:var(--teal);">₹19.2L</div></div>
+  <div class="bd-row"><div><div class="bd-l">3 · Planned maintenance cost savings from longer campaigns</div><div class="bd-n">Events deferred per year × planned cost per event</div></div><div class="bd-v" id="b3" style="color:var(--teal);">₹5.3L</div></div>
+  <div class="bd-row"><div><div class="bd-l">4 · Inspection efficiency savings (RBI — right asset, right time)</div><div class="bd-n">Conservative: 20% of total planned maintenance cost saved on scheduling</div></div><div class="bd-v" id="b4" style="color:var(--teal);">₹6.4L</div></div>
+  <div class="bd-row"><div class="bd-l">Total annual value (Realistic)</div><div class="bd-v" id="btot" style="color:var(--teal);font-size:15px;">₹151L</div></div>
+</div>
+
+<div class="yr2">
+  <strong>Year 2+ the return improves significantly.</strong> Part A (₹7L) is one-time only. From Year 2, the only investment is the annual retainer (₹<span id="yr2r">7.5</span>L). The same annual value against a smaller denominator makes Year 2+ substantially more attractive than Year 1.
+</div>
+
+<div class="method">
+  <div class="mhdr">How Each Number Is Calculated — Full Transparency</div>
+  <div class="mitem"><div class="mn">1</div><div><strong>Production loss avoided</strong> = Shutdowns avoided × duration × daily production value<div class="formula">Shutdowns avoided = annual events × scenario rate (25% / 40% / 60%)
+Value = avoided × days × ₹L/day</div></div></div>
+  <div class="mitem"><div class="mn">2</div><div><strong>Emergency premium avoided</strong> = Shutdowns avoided × planned cost × (ratio − 1)<div class="formula">If emergency costs 3× planned: each avoided emergency saves 2× planned cost
+e.g. 1.2 events × ₹8L × (3−1) = ₹19.2L in avoided emergency premiums</div></div></div>
+  <div class="mitem"><div class="mn">3</div><div><strong>Campaign extension savings</strong> = Events deferred × planned cost per event<div class="formula">Events deferred per year = planned events × ext% ÷ (1 + ext%)
+At +20%: 4 events × 0.20/1.20 = 0.67 events fewer per year
+0.67 × ₹8L planned cost = ₹5.3L saved in avoided planned shutdowns</div></div></div>
+  <div class="mitem"><div class="mn">4</div><div><strong>Inspection efficiency</strong> = Total planned events × planned cost × 20%<div class="formula">RBI concentrates effort where risk is highest — reduces total inspection
+scheduling cost by approximately 20%. Kept conservative intentionally.</div></div></div>
+  <div class="mitem"><div class="mn">5</div><div><strong>ROI ratio</strong> = Total annual value ÷ investment<div class="formula">Year 1: value ÷ (Part A + Part B combined)
+Year 2+: value ÷ Part B only  ← improves significantly</div></div></div>
+  <div class="ni"><strong>Not counted here</strong> (additional upside, excluded to keep the model conservative): Asset life extension · Quality improvement · Reduction in equipment damage from early detection · Knowledge value accumulating in the system · Avoided safety and environmental incidents.</div>
+</div>
+
+<div class="share">
+  <div class="shdr">Share Your Results</div>
+  <div class="sgrid2">
+    <a id="waBtn" href="file:///Users/dibyendude/Downloads/himadri-roi-calculator.html#" class="btn btn-wa" onclick="doWA(event)">📲 Send Results on WhatsApp</a>
+    <button class="btn btn-print" onclick="window.print()">📄 Print / Save as PDF — One-Page Summary</button>
+    <button class="btn btn-copy" onclick="doCopy()">📋 Show text to copy (for email or manual paste)</button>
+    <div class="copy-box" id="cbox"></div>
+    <div class="copy-sel" id="csel"></div>
+  </div>
+</div>
+
+<div class="footer">
+  RAPID AI · DDE × RAPID AI · Reliability Intelligence &amp; Stability Engineering<br>
+  Dibyendu De · +91 9836466678 · rgbwaves.com<br>
+  <em>"Your Data: Our Synchronisation"</em>
+</div>
+
+</div>
+
+<script>
+function g(id){return parseFloat(document.getElementById(id).value)||0;}
+function fL(n){if(n===0)return'₹0';if(n>=100)return'₹'+Math.round(n)+'L';return'₹'+n.toFixed(1)+'L';}
+function fX(n){return n.toFixed(1)+'×';}
+function fn(n){return n.toFixed(2);}
+
+function calc(){
+  var S=g('iS'),D=g('iD'),PV=g('iPV'),PR=g('iPR'),PC=g('iPC'),CL=g('iCL'),PE=g('iPE'),INV=g('iINV'),RET=g('iRET');
+  var sc=[{k:'p',ar:0.25,ce:0.10},{k:'r',ar:0.40,ce:0.20},{k:'o',ar:0.60,ce:0.35}];
+  var R={};
+  sc.forEach(function(s){
+    var av=S*s.ar;
+    var pd=av*D;
+    var v1=pd*PV;                    // production value saved
+    var v2=av*PC*(PR-1);             // emergency premium saved
+    var evd=PE*s.ce/(1+s.ce);        // events deferred per year
+    var v3=evd*PC;                   // planned cost savings
+    var v4=PE*PC*0.20;               // inspection efficiency
+    var tot=v1+v2+v3+v4;
+    R[s.k]={av:av,pd:pd,evd:evd,tot:tot,r1:INV>0?tot/INV:0,r2:RET>0?tot/RET:0,v1:v1,v2:v2,v3:v3,v4:v4};
+  });
+  function s(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  ['p','r','o'].forEach(function(k){
+    var d=R[k];
+    s(k+'-av',fn(d.av)+' events');
+    s(k+'-pd',d.pd.toFixed(1)+' days');
+    s(k+'-pe',fn(d.evd)+' events');
+    s(k+'-tot',fL(d.tot));
+    s(k+'-r1',fX(d.r1));
+    s(k+'-r2',fX(d.r2));
+  });
+  s('b1',fL(R.r.v1));s('b2',fL(R.r.v2));s('b3',fL(R.r.v3));s('b4',fL(R.r.v4));s('btot',fL(R.r.tot));
+  s('yr2r',g('iRET').toFixed(1));
+  window._R=R;window._I={S:S,D:D,PV:PV,PR:PR,PC:PC,CL:CL,PE:PE,INV:INV,RET:RET};
+  upd();
+}
+
+function upd(){
+  var cn=document.getElementById('cn').value||'Your Plant';
+  var ph=document.getElementById('ph');
+  if(ph)ph.textContent=cn+' · Calculated from plant maintenance history · DDE × RAPID AI · '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+}
+
+function txt(){
+  var cn=document.getElementById('cn').value||'Your Plant';
+  var I=window._I,R=window._R;
+  if(!I)return'Fill in your data first.';
+  var dt=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  return 'RAPID AI — ROI Calculation\n'+cn+'\nCalculated from plant maintenance history · '+dt+'\nDDE × RAPID AI · +91 9836466678\n\n'+
+    '── YOUR INPUTS ──\n'+
+    'Unplanned shutdowns/yr (static):  '+I.S+' events\n'+
+    'Avg duration per event:            '+I.D+' days\n'+
+    'Production value/day:              ₹'+I.PV+'L\n'+
+    'Emergency vs planned cost ratio:   '+I.PR+'×\n'+
+    'Planned maintenance cost/event:    ₹'+I.PC+'L\n'+
+    'Current campaign length:           '+I.CL+' days\n'+
+    'Planned events/yr:                 '+I.PE+'\n'+
+    'Year 1 investment:                 ₹'+I.INV+'L\n'+
+    'Year 2+ retainer:                  ₹'+I.RET+'L\n\n'+
+    '── RESULTS ──\n'+
+    '                  PESSIMISTIC   REALISTIC    OPTIMISTIC\n'+
+    'Scenario          25%/+10%      40%/+20%     60%/+35%\n'+
+    'Avoided/yr        '+fn(R.p.av).padEnd(14)+fn(R.r.av).padEnd(14)+fn(R.o.av)+'\n'+
+    'Annual value      '+fL(R.p.tot).padEnd(14)+fL(R.r.tot).padEnd(14)+fL(R.o.tot)+'\n'+
+    'Return Y1         '+fX(R.p.r1).padEnd(14)+fX(R.r.r1).padEnd(14)+fX(R.o.r1)+'\n'+
+    'Return Y2+        '+fX(R.p.r2).padEnd(14)+fX(R.r.r2).padEnd(14)+fX(R.o.r2)+'\n\n'+
+    '── BREAKDOWN (Realistic) ──\n'+
+    'Production loss avoided:    '+fL(R.r.v1)+'\n'+
+    'Emergency premium saved:    '+fL(R.r.v2)+'\n'+
+    'Campaign extension savings: '+fL(R.r.v3)+'\n'+
+    'Inspection efficiency:      '+fL(R.r.v4)+'\n'+
+    'TOTAL annual value:         '+fL(R.r.tot)+'\n\n'+
+    'Figures calculated from '+cn+'\'s own maintenance data — not consultant estimates.\n'+
+    '"Your Data: Our Synchronisation" · DDE × RAPID AI · rgbwaves.com';
+}
+
+function doWA(e){
+  e.preventDefault();
+  var t=txt();
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+}
+
+function doCopy(){
+  var t=txt();
+  var box=document.getElementById('cbox');
+  var sel=document.getElementById('csel');
+  box.textContent=t;
+  box.style.display='block';
+  sel.style.display='block';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){
+      sel.textContent='✓ Copied to clipboard. Paste into WhatsApp or email.';
+      sel.style.color='#27AE60';
+    }).catch(function(){
+      sel.textContent='Select all text above and copy (Ctrl+A then Ctrl+C, or tap-hold on mobile)';
+      sel.style.color='var(--amberlt)';
+    });
+  } else {
+    sel.textContent='Select all text above and copy (tap and hold on mobile)';
+    sel.style.color='var(--amberlt)';
+  }
+}
+
+calc();
+</script>
+
+
+</body></html>
